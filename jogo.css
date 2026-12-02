@@ -1,0 +1,319 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background-color: #fbf4e9;
+    background-image: radial-gradient(#e8d7c3 0.7px, transparent 0.7px);
+    background-size: 12px 12px;
+    color: #80564f;
+    font-family: Georgia, serif;
+}
+
+.pagina-jogo {
+    width: 90%;
+    max-width: 1000px;
+    margin: auto;
+    padding: 25px 0 60px;
+}
+
+.voltar {
+    color: #a45e5b;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.voltar:hover {
+    text-decoration: underline;
+}
+
+.cabecalho-jogo {
+    text-align: center;
+    margin: 38px auto 35px;
+    max-width: 650px;
+}
+
+.subtitulo {
+    color: #bd7772;
+    letter-spacing: 4px;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.cabecalho-jogo h1 {
+    font-size: clamp(32px, 6vw, 48px);
+    font-weight: normal;
+    margin-bottom: 18px;
+}
+
+.descricao {
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.pontuacao {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin: 35px 0;
+}
+
+.contador {
+    background-color: #fffaf4;
+    border: 1px solid #e8d1bd;
+    border-radius: 15px;
+    padding: 15px 22px;
+    min-width: 115px;
+    text-align: center;
+    box-shadow: 0 3px 8px rgba(120, 75, 60, 0.08);
+}
+
+.contador span {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.contador strong {
+    display: block;
+    font-size: 20px;
+    color: #b45e5c;
+}
+
+/* TABULEIRO */
+
+.tabuleiro {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 150px));
+    justify-content: center;
+    gap: 18px;
+    margin: 35px auto;
+}
+
+/* CARTAS */
+
+.carta-jogo {
+    width: 100%;
+    height: 175px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    perspective: 1000px;
+}
+
+.carta-interior {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+.carta-jogo.virada .carta-interior,
+.carta-jogo.encontrada .carta-interior {
+    transform: rotateY(180deg);
+}
+
+.frente-carta,
+.verso-carta {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    overflow: hidden;
+}
+
+.frente-carta {
+    background-color: #ead6c5;
+    border: 5px solid #fffaf4;
+    outline: 1px solid #d8bca6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.frente-carta::before {
+    content: "♡";
+    font-size: 48px;
+    color: #b87570;
+}
+
+.verso-carta {
+    transform: rotateY(180deg);
+    background-color: #fffaf4;
+    border: 5px solid #fffaf4;
+    box-shadow: 0 3px 10px rgba(100, 60, 50, 0.12);
+}
+
+.verso-carta img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.carta-jogo.encontrada {
+    cursor: default;
+}
+
+.carta-jogo.encontrada .verso-carta {
+    border-color: #d6a49a;
+}
+
+/* MENSAGEM FINAL */
+
+.mensagem-final {
+    max-width: 650px;
+    margin: 55px auto 20px;
+    padding: 35px;
+    text-align: center;
+    background-color: #fffaf4;
+    border: 1px solid #e8d1bd;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(120, 75, 60, 0.08);
+}
+
+.mensagem-final[hidden] {
+    display: none !important;
+}
+
+.mensagem-final h2 {
+    font-size: 29px;
+    font-weight: normal;
+    margin-bottom: 20px;
+}
+
+.mensagem-final p {
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.frase-final {
+    color: #b45e5c;
+    font-style: italic;
+}
+
+.botao-voltar {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 13px 24px;
+    border-radius: 25px;
+    background-color: #b87570;
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.botao-voltar:hover {
+    background-color: #965b57;
+}
+
+/* CELULAR */
+
+@media (max-width: 650px) {
+
+    .pagina-jogo {
+        width: 94%;
+        padding-top: 20px;
+    }
+
+    .cabecalho-jogo {
+        margin-top: 35px;
+    }
+
+    .cabecalho-jogo h1 {
+        font-size: 34px;
+    }
+
+    .descricao {
+        font-size: 14px;
+    }
+
+    .pontuacao {
+        gap: 10px;
+    }
+
+    .contador {
+        padding: 12px;
+        min-width: 105px;
+    }
+
+    .tabuleiro {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .carta-jogo {
+        height: 145px;
+    }
+
+    .mensagem-final {
+        padding: 25px 18px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .carta-jogo {
+        height: 120px;
+    }
+
+}
+
+/* CORAÇÕES DECORATIVOS */
+
+body::before,
+body::after {
+    content: "♥";
+    position: fixed;
+    z-index: 999;
+    pointer-events: none;
+    font-size: 48px;
+    color: #e66b83;
+    opacity: 0.75;
+    animation: coracoes-flutuando 5s ease-in-out infinite;
+}
+
+body::before {
+    top: 12%;
+    left: 4%;
+
+    text-shadow:
+        15vw 25vh 0 #e99aaa,
+        30vw 55vh 0 #d95775,
+        48vw 10vh 0 #f08ba0,
+        65vw 65vh 0 #e66b83,
+        82vw 30vh 0 #d95775;
+}
+
+body::after {
+    content: "♡";
+    top: 65%;
+    right: 4%;
+    font-size: 58px;
+    color: #c94d6b;
+    animation-delay: 2s;
+
+    text-shadow:
+        -15vw -35vh 0 #e66b83,
+        -30vw -10vh 0 #d95775,
+        -48vw -45vh 0 #f08ba0,
+        -65vw -15vh 0 #e99aaa,
+        -80vw -40vh 0 #d95775;
+}
+
+@keyframes coracoes-flutuando {
+    0%, 100% {
+        transform: translateY(0) rotate(-8deg);
+    }
+
+    50% {
+        transform: translateY(-22px) rotate(8deg);
+    }
+}
